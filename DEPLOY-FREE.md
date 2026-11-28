@@ -1,6 +1,6 @@
 # 免费部署到云平台（不用服务器、不用域名）
 
-目标：把「贴贴墙」放到免费的云平台上，拿到一个 `https://xxx.onrender.com` 的地址，**不依赖你的电脑**，朋友随时能打开。
+目标：把「便签星球」放到免费的云平台上，拿到一个 `https://xxx.onrender.com` 的地址，**不依赖你的电脑**，朋友随时能打开。
 
 全程只用三个免费账号：GitHub（存代码）、Neon（免费数据库）、Render（跑网站）。不用买服务器，也不用买域名。
 
@@ -20,7 +20,7 @@ GitHub（放代码） → Neon（免费 Postgres 存便签） → Render（运�
 
 1. 打开 https://github.com ，点右上角 **Sign up** 注册（邮箱即可），已有账号直接登录。
 2. 登录后点右上角 **+ → New repository**：
-   - Repository name 填 `tietie-wall`
+   - Repository name 填 `note-planet`
    - 选择 **Public**
    - 点 **Create repository**
 3. 在新仓库页面点 **uploading an existing file**（或 Add file → Upload files）。
@@ -41,7 +41,7 @@ GitHub（放代码） → Neon（免费 Postgres 存便签） → Render（运�
 
 1. 打开 https://neon.tech ，点 **Sign up**，选择 **Continue with GitHub**（用第一步的 GitHub 账号登录）。
 2. 创建项目：
-   - Project name：随便，例如 `tietie`
+   - Project name：随便，例如 `note-planet`
    - Region：选 **Singapore**（新加坡，离 Render 新加坡节点近）
    - Postgres version 默认即可
 3. 创建后进入项目，找到 **Connection string**（连接串），点 **Copy**。它长这样：
@@ -60,13 +60,13 @@ postgresql://用户名:密码@ep-xxxx.ap-southeast-1.aws.neon.tech/neondb?sslmod
 
 1. 打开 https://render.com ，点 **Get Started**，选择 **GitHub** 登录并授权。
 2. 登录后点右上角 **New +** → **Blueprint**。
-3. 选择你第一步创建的仓库 `tietie-wall`，点 **Connect**。
-4. Render 会自动读取仓库里的 `render.yaml`，显示一个叫 `tietie-wall` 的服务，点 **Apply**。
+3. 选择你第一步创建的仓库 `note-planet`，点 **Connect**。
+4. Render 会自动读取仓库里的 `render.yaml`，显示一个叫 `note-planet` 的服务，点 **Apply**。
 5. 在环境变量设置里，把 **DATABASE_URL** 的值填成第二步复制的 Neon 连接串，保存。
 6. 等待构建和部署（第一次约 3–5 分钟）。状态变成 **Live** 后，页面顶部会显示你的网址，类似：
 
 ```
-https://tietie-wall-xxxx.onrender.com
+https://note-planet-xxxx.onrender.com
 ```
 
 > 如果 Blueprint 方式没成功，也可以用：**New + → Web Service** → 选仓库 → Runtime 选 Node → Build Command 填 `npm install` → Start Command 填 `node server.js` → 添加环境变量 `DATABASE_URL` → Create Web Service。

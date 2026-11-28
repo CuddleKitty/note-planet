@@ -1,14 +1,14 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-title 贴贴墙 · 发布到 GitHub
+title 便签星球 · 发布到 GitHub
 
 echo ==================================================
 echo   把本地代码推送到 GitHub
 echo ==================================================
 echo.
 echo  先在 GitHub 网页新建一个空仓库（不要勾选 README / .gitignore）
-echo  地址类似：https://github.com/你的用户名/tietie-wall.git
+echo  地址类似：https://github.com/你的用户名/note-planet.git
 echo.
 
 set /p REPO=请粘贴你的仓库地址，然后回车：

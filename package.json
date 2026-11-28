@@ -1,8 +1,8 @@
 {
-  "name": "tietie-wall",
+  "name": "note-planet",
   "version": "1.0.0",
   "private": true,
-  "description": "贴贴墙 · 治愈系便签留言网站",
+  "description": "便签星球 · 治愈系便签留言网站",
   "main": "server.js",
   "engines": {
     "node": ">=20"

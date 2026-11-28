@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * 贴贴墙 —— 零依赖便签留言服务
+ * 便签星球 —— 零依赖便签留言服务
  * 运行：node server.js
  * 数据：默认存 data/db.json；设置环境变量 DATABASE_URL 时改用 PostgreSQL（云端部署用）
  */
@@ -361,7 +361,7 @@ async function handleApi(req, res, url, pathname) {
 
 function sendNotFound(res) {
   const html = `<!doctype html><html lang="zh-CN"><meta charset="utf-8">
-  <title>走丢啦 · 贴贴墙</title>
+  <title>走丢啦 · 便签星球</title>
   <body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#fff7f2;font-family:'PingFang SC','Microsoft YaHei',sans-serif;color:#6b5a4e">
   <div style="text-align:center;padding:40px">
     <div style="font-size:64px">🧸</div>
@@ -446,7 +446,7 @@ async function start() {
 
   server.listen(PORT, HOST, () => {
     console.log('');
-    console.log('  🧸  贴贴墙已开启');
+    console.log('  🧸  便签星球已开启');
     console.log(`      本地访问：http://localhost:${PORT}`);
     console.log(`      示例便签墙：http://localhost:${PORT}/s/demo?share=demo-share-2026`);
     if (DATABASE_URL) console.log('      数据存储：PostgreSQL（DATABASE_URL）');

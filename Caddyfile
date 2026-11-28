@@ -1,13 +1,13 @@
 # Choose one free subdomain and put it below.
 #
 # 1) DuckDNS (recommended): sign up at https://www.duckdns.org
-#    then use a name like: tietie.duckdns.org
+#    then use a name like: note-planet.duckdns.org
 #
 # 2) sslip.io (no signup): use "<SERVER_PUBLIC_IP>.sslip.io"
 #    e.g. 1.2.3.4.sslip.io
 #
 # Caddy will obtain the HTTPS certificate automatically.
-tietie.duckdns.org {
+note-planet.duckdns.org {
 	encode zstd gzip
 	reverse_proxy app:3000
 }

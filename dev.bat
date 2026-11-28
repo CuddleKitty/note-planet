@@ -1,13 +1,13 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-title 贴贴墙 · 本地开发预览
+title 便签星球 · 本地开发预览
 
 set PORT=3001
 set DATA_DIR=%~dp0data-dev
 
 echo ==================================================
-echo   贴贴墙 开发预览
+echo   便签星球 开发预览
 echo   端口：3001    数据目录：data-dev（和正式数据分开）
 echo.
 echo   改 public 里的前端文件：刷新浏览器即可看到

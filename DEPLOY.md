@@ -1,6 +1,6 @@
 # 部署到云服务器（永久访问）
 
-目标：把「贴贴墙」放到一台 7×24 在线的服务器上，绑定自己的域名，得到一个**永久有效**的分享链接，不再依赖你自己的电脑。
+目标：把「便签星球」放到一台 7×24 在线的服务器上，绑定自己的域名，得到一个**永久有效**的分享链接，不再依赖你自己的电脑。
 
 部署后：
 
@@ -17,7 +17,7 @@
 1. **一台云服务器（VPS）**：1 核 1G 内存就够，系统选 Ubuntu 22.04 或 24.04。
    - 国内：腾讯云轻量、阿里云轻量（绑定域名需要 ICP 备案）
    - 不想备案：香港 / 新加坡 / 日本节点，或 Hetzner、Vultr、DigitalOcean
-2. **一个域名**：几十元/年，例如 `tietie.com`。**没有域名也可以**，用免费的二级域名即可（见下面「0.1 没有域名怎么办」）。
+2. **一个域名**：几十元/年，例如 `note-planet.com`。**没有域名也可以**，用免费的二级域名即可（见下面「0.1 没有域名怎么办」）。
 3. **服务器的公网 IP**、root 密码或 SSH 密钥。
 
 > 费用参考：入门 VPS 约 ¥10–30/月，域名约 ¥30–70/年。国内服务器 + 域名需要在云厂商处做 ICP 备案（免费，约 1–2 周）。
@@ -31,10 +31,10 @@
 ### 方式 A：DuckDNS（推荐，地址固定）
 
 1. 打开 https://www.duckdns.org ，用 GitHub / Google 等账号登录；
-2. 在 "add domain" 里填一个名字，比如 `tietie`，点 add domain，得到 `tietie.duckdns.org`；
+2. 在 "add domain" 里填一个名字，比如 `note-planet`，点 add domain，得到 `note-planet.duckdns.org`；
 3. 在页面顶部 "current ip" 填你的服务器公网 IP，点 "update ip"；
-4. 把 `Caddyfile` 第一行改成 `tietie.duckdns.org`，然后在第 5 节执行 `docker compose up -d --build`；
-5. 打开 `https://tietie.duckdns.org` 就能访问。
+4. 把 `Caddyfile` 第一行改成 `note-planet.duckdns.org`，然后在第 5 节执行 `docker compose up -d --build`；
+5. 打开 `https://note-planet.duckdns.org` 就能访问。
 
 > 免费版需要偶尔登录 DuckDNS 保活（长期不登录可能被暂停）；服务器公网 IP 变了也要回来更新一次。
 
@@ -132,14 +132,14 @@ docker compose version
 在**你电脑的项目目录**打开 PowerShell，执行（把 IP 换成你的）：
 
 ```powershell
-ssh root@你的服务器IP "mkdir -p /opt/tietie/data"
-scp -r server.js package.json public Dockerfile .dockerignore docker-compose.yml Caddyfile root@你的服务器IP:/opt/tietie/
+ssh root@你的服务器IP "mkdir -p /opt/note-planet/data"
+scp -r server.js package.json public Dockerfile .dockerignore docker-compose.yml Caddyfile root@你的服务器IP:/opt/note-planet/
 ```
 
 如果想把**现在已有的便签数据**一起搬过去，再执行：
 
 ```powershell
-scp data\db.json root@你的服务器IP:/opt/tietie/data/db.json
+scp data\db.json root@你的服务器IP:/opt/note-planet/data/db.json
 ```
 
 > `tools/`（隧道工具）、`tmp/`、`tests/` 不需要上传。
@@ -148,8 +148,8 @@ scp data\db.json root@你的服务器IP:/opt/tietie/data/db.json
 
 ```bash
 cd /opt
-git clone 你的仓库地址 tietie
-cd tietie
+git clone 你的仓库地址 note-planet
+cd note-planet
 mkdir -p data
 ```
 
@@ -160,16 +160,16 @@ mkdir -p data
 1. 编辑 `Caddyfile`，把第一行的域名换成你自己的域名（买来的域名，或 DuckDNS / sslip.io 免费域名）：
 
 ```bash
-cd /opt/tietie
+cd /opt/note-planet
 nano Caddyfile
 ```
 
-把 `tietie.example.com` 改成 `tietie.com`（或 `www.tietie.com`），保存（`Ctrl+O` 回车，`Ctrl+X` 退出）。
+把 `note-planet.example.com` 改成 `note-planet.com`（或 `www.note-planet.com`），保存（`Ctrl+O` 回车，`Ctrl+X` 退出）。
 
 2. 启动：
 
 ```bash
-cd /opt/tietie
+cd /opt/note-planet
 docker compose up -d --build
 ```
 
@@ -187,14 +187,14 @@ docker compose logs -f caddy
 
 ## 6. 验证并拿到永久链接
 
-1. 浏览器打开 `https://你的域名`，能看到「贴贴墙」首页。
+1. 浏览器打开 `https://你的域名`，能看到「便签星球」首页。
 2. 用**这个域名**创建便签墙，创建完成后进入的是「主人链接」。
 3. 点页面右上角「邀请朋友」→ 复制**邀请链接**，发给朋友即可。这个链接以你的域名为前缀，永久有效。
 
 示例：
 
 ```
-https://tietie.com/s/5c4082f5?share=46c9242a5b090cead53b382f
+https://note-planet.com/s/5c4082f5?share=46c9242a5b090cead53b382f
 ```
 
 ---
@@ -223,8 +223,8 @@ ufw enable
 所有便签都在 `data/db.json`，把它备份就等于备份全部数据：
 
 ```bash
-cd /opt/tietie
-tar -czf ~/tietie-data-$(date +%F).tar.gz data
+cd /opt/note-planet
+tar -czf ~/note-planet-data-$(date +%F).tar.gz data
 ```
 
 建议加到定时任务（每天凌晨 3 点备份，保留最近 7 天）：
@@ -236,19 +236,19 @@ crontab -e
 加入一行：
 
 ```
-0 3 * * * cd /opt/tietie && tar -czf ~/tietie-data-$(date +\%F).tar.gz data
+0 3 * * * cd /opt/note-planet && tar -czf ~/note-planet-data-$(date +\%F).tar.gz data
 ```
 
-恢复时把 `db.json` 放回 `/opt/tietie/data/`，再 `docker compose restart app` 即可。
+恢复时把 `db.json` 放回 `/opt/note-planet/data/`，再 `docker compose restart app` 即可。
 
 ---
 
 ## 9. 更新版本
 
-以后改了代码，重新上传到 `/opt/tietie`，然后：
+以后改了代码，重新上传到 `/opt/note-planet`，然后：
 
 ```bash
-cd /opt/tietie
+cd /opt/note-planet
 docker compose up -d --build
 ```
 
@@ -268,7 +268,7 @@ docker compose up -d --build
 - 国内服务器绑域名需要先完成 ICP 备案。
 
 **Q：会不会丢数据？**
-- 只要不删除 `/opt/tietie/data` 目录就不会丢；
+- 只要不删除 `/opt/note-planet/data` 目录就不会丢；
 - **不要执行 `docker compose down -v`**（`-v` 会删除数据卷定义，容器数据目录是挂载到宿主机的，风险仍要避免）；
 - 按第 8 节做定期备份最稳妥。
 
@@ -290,38 +290,38 @@ curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
 apt install -y nodejs
 
 # 2. 放代码
-mkdir -p /opt/tietie/data
-# 用第 4 节的方式把 server.js、public 上传到 /opt/tietie
+mkdir -p /opt/note-planet/data
+# 用第 4 节的方式把 server.js、public 上传到 /opt/note-planet
 
 # 3. 创建服务
-useradd -r -s /usr/sbin/nologin tietie || true
-chown -R tietie:tietie /opt/tietie
-cat > /etc/systemd/system/tietie.service <<'EOF'
+useradd -r -s /usr/sbin/nologin note-planet || true
+chown -R note-planet:note-planet /opt/note-planet
+cat > /etc/systemd/system/note-planet.service <<'EOF'
 [Unit]
-Description=Tietie Wall
+Description=Note Planet
 After=network.target
 
 [Service]
-WorkingDirectory=/opt/tietie
+WorkingDirectory=/opt/note-planet
 ExecStart=/usr/bin/node server.js
 Environment=PORT=3000
 Restart=always
-User=tietie
+User=note-planet
 
 [Install]
 WantedBy=multi-user.target
 EOF
 
 systemctl daemon-reload
-systemctl enable --now tietie
-systemctl status tietie
+systemctl enable --now note-planet
+systemctl status note-planet
 ```
 
 然后用 Nginx 反向代理到 `127.0.0.1:3000`，并用 certbot 申请证书：
 
 ```bash
 apt install -y nginx certbot python3-certbot-nginx
-cat > /etc/nginx/sites-available/tietie <<'EOF'
+cat > /etc/nginx/sites-available/note-planet <<'EOF'
 server {
     listen 80;
     server_name 你的域名;
@@ -333,7 +333,7 @@ server {
     }
 }
 EOF
-ln -s /etc/nginx/sites-available/tietie /etc/nginx/sites-enabled/
+ln -s /etc/nginx/sites-available/note-planet /etc/nginx/sites-enabled/
 nginx -t && systemctl reload nginx
 certbot --nginx -d 你的域名
 ```

@@ -81,13 +81,13 @@ const cleanup = () => {
 
 try {
   await waitForServer(child);
-  console.log('\n贴贴墙 · 接口与页面冒烟测试\n');
+  console.log('\n便签星球 · 接口与页面冒烟测试\n');
 
   /* ---------- 页面 ---------- */
   const home = await fetch(`${base}/`);
   const homeHtml = await home.text();
   check('首页可访问', home.status === 200);
-  check('首页包含站点标题', homeHtml.includes('贴贴墙'));
+  check('首页包含站点标题', homeHtml.includes('便签星球'));
   check('首页引入手写/字体选择脚本', homeHtml.includes('/app.js'));
 
   const css = await fetch(`${base}/styles.css`);
@@ -205,7 +205,7 @@ try {
 
   const spa = await fetch(`${base}/s/${id}`);
   const spaHtml = await spa.text();
-  check('空间页可直接刷新访问', spa.status === 200 && spaHtml.includes('贴贴墙'));
+  check('空间页可直接刷新访问', spa.status === 200 && spaHtml.includes('便签星球'));
 
   const notFound = await fetch(`${base}/no-such-page`);
   check('未知静态页面返回 404', notFound.status === 404);

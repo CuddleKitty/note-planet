@@ -1,7 +1,7 @@
 'use strict';
 
 /* ==========================================================
-   贴贴墙 · 前端逻辑
+   便签星球 · 前端逻辑
    ========================================================== */
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -205,7 +205,7 @@ function boot() {
   if (route.view === 'space') {
     renderSpace(route.id, route.token);
   } else {
-    document.title = '贴贴墙 · 把想说的话贴在这里';
+    document.title = '便签星球 · 把想说的话贴在这里';
     renderHome();
   }
 }
@@ -225,7 +225,7 @@ function renderHome() {
   app.innerHTML = `
   <div class="home">
     <header class="nav">
-      <a class="brand" href="/"><span class="brand-mark">📌</span> 贴贴墙</a>
+      <a class="brand" href="/"><span class="brand-mark">📌</span> 便签星球</a>
       <div class="nav-actions">
         <button type="button" class="ghost-btn" id="demoBtn">🎈 先看看示例</button>
       </div>
@@ -300,7 +300,7 @@ function renderHome() {
       </section>
     </main>
 
-    <footer class="foot">贴贴墙 · 把小小的温柔，贴在一起 🤍</footer>
+    <footer class="foot">便签星球 · 把小小的温柔，贴在一起 🤍</footer>
   </div>`;
 
   bindHome();
@@ -456,7 +456,7 @@ async function renderSpace(id, token) {
 }
 
 function renderLocked(message, status) {
-  document.title = '需要一张小门票 · 贴贴墙';
+  document.title = '需要一张小门票 · 便签星球';
   app.innerHTML = `
   <div class="locked">
     <div class="locked-card">
@@ -476,7 +476,7 @@ function renderLocked(message, status) {
 }
 
 function renderError(err) {
-  document.title = '便签被风吹乱了 · 贴贴墙';
+  document.title = '便签被风吹乱了 · 便签星球';
   app.innerHTML = `
   <div class="locked">
     <div class="locked-card">
@@ -503,7 +503,7 @@ function paintSpace() {
     : isOwner
       ? '你是这面墙的主人，点便签左上角的 ✕ 可以撕掉便签'
       : '点右上角「贴一张」，留下你的便签 · 手写也可以哦';
-  document.title = `${space.name} · 贴贴墙`;
+  document.title = `${space.name} · 便签星球`;
 
   app.innerHTML = `
   <div class="space">

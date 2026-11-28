@@ -52,11 +52,11 @@
 
 ```bash
 # 在你电脑上（只传改过的文件）
-scp server.js root@服务器IP:/opt/tietie/
-scp -r public/* root@服务器IP:/opt/tietie/public/
+scp server.js root@服务器IP:/opt/note-planet/
+scp -r public/* root@服务器IP:/opt/note-planet/public/
 
 # 在服务器上
-cd /opt/tietie
+cd /opt/note-planet
 docker compose up -d --build
 ```
 

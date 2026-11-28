@@ -1,16 +1,16 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-title 贴贴墙 · 临时公网分享
+title 便签星球 · 临时公网分享
 
 echo.
 echo  ==================================================
-echo    贴贴墙 · 启动服务并创建临时公网地址
+echo    便签星球 · 启动服务并创建临时公网地址
 echo  ==================================================
 echo.
 
 echo  [1/2] 启动本地服务（端口 3000）...
-start "贴贴墙服务" /min cmd /c "node server.js"
+start "便签星球服务" /min cmd /c "node server.js"
 timeout /t 3 /nobreak >nul
 
 echo  [2/2] 正在创建临时公网隧道，请稍候...
