@@ -10,3 +10,7 @@ backups/
 *.err
 *.log
 *.zip
+ngrok-domain.txt
+.neon
+.env
+.env.local
