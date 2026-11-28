@@ -1,0 +1,41 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      - PORT=3000
+    volumes:
+      # Persist notes on the host disk so container rebuilds never lose data.
+      - ./data:/app/data
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+volumes:
+  caddy_data:
+  caddy_config:
+
+# If you do not have a domain yet and only want http://SERVER_IP:3000,
+# remove the whole `caddy:` block and add a port mapping to `app`:
+#
+#  app:
+#    build: .
+#    restart: unless-stopped
+#    environment:
+#      - PORT=3000
+#    volumes:
+#      - ./data:/app/data
+#    ports:
+#      - "3000:3000"

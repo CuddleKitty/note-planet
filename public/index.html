@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>贴贴墙 · 把想说的话贴在这里</title>
+  <meta name="description" content="治愈系便签留言墙：挑一个喜欢的场景，创建属于你们的便签空间，把邀请链接发给想念的人，让他们留一张小纸条或手写笔迹。" />
+  <meta name="theme-color" content="#fff7f2" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8C%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="app"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- 写便签 -->
+  <dialog id="noteDialog" class="sheet" aria-labelledby="noteDialogTitle">
+    <form id="noteForm" class="sheet-card" novalidate>
+      <header class="sheet-head">
+        <div>
+          <p class="sheet-kicker">写一张便签</p>
+          <h2 id="noteDialogTitle">想对他们说点什么？</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close="noteDialog" aria-label="关闭">✕</button>
+      </header>
+
+      <div class="segmented" role="tablist" aria-label="输入方式">
+        <button type="button" class="seg is-active" role="tab" aria-selected="true" data-mode="type">⌨️ 打字</button>
+        <button type="button" class="seg" role="tab" aria-selected="false" data-mode="draw">✎ 手写</button>
+      </div>
+
+      <label class="field">
+        <span class="field-label">你的昵称</span>
+        <input id="authorInput" class="text-input" maxlength="18" placeholder="一只小海豹" autocomplete="nickname" />
+      </label>
+
+      <div data-panel="type">
+        <label class="field">
+          <span class="field-label">想说的话 <em class="count" id="textCount">0 / 600</em></span>
+          <textarea id="textInput" class="text-input" rows="5" maxlength="600" placeholder="今天也要好好吃饭呀～"></textarea>
+        </label>
+      </div>
+
+      <div data-panel="draw" hidden>
+        <div class="field">
+          <span class="field-label">手写留言 <em class="hint-inline">拖动鼠标或手指书写</em></span>
+          <div class="pad-wrap">
+            <canvas id="pad" width="720" height="440" aria-label="手写画板" tabindex="0"></canvas>
+          </div>
+          <div class="pad-tools">
+            <button type="button" class="ghost-btn sm" data-pad="undo">撤销</button>
+            <button type="button" class="ghost-btn sm" data-pad="clear">清空</button>
+            <span class="pad-hint" id="padHint">笔迹会原样贴到墙上</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">便签颜色</span>
+        <div class="swatches" id="colorSwatches" role="radiogroup" aria-label="便签颜色"></div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">字体</span>
+        <div class="font-picker" id="fontPicker" role="radiogroup" aria-label="便签字体"></div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">贴一张小贴纸</span>
+        <div class="sticker-picker" id="stickerPicker" role="radiogroup" aria-label="便签贴纸"></div>
+      </div>
+
+      <footer class="sheet-foot">
+        <p class="sheet-hint" id="noteHint">便签会轻轻贴到墙上 ✨</p>
+        <button type="submit" class="primary-btn" id="submitNote">贴上去</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- 分享链接 -->
+  <dialog id="shareDialog" class="sheet" aria-labelledby="shareDialogTitle">
+    <div class="sheet-card">
+      <header class="sheet-head">
+        <div>
+          <p class="sheet-kicker">邀请朋友</p>
+          <h2 id="shareDialogTitle">把链接发给你想念的人</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close="shareDialog" aria-label="关闭">✕</button>
+      </header>
+
+      <p class="sheet-lead">只有拿到邀请链接的人，才能看到并给这面墙留言。</p>
+
+      <div class="link-block">
+        <span class="field-label">邀请链接 · 可查看和留言</span>
+        <div class="link-row">
+          <input id="shareLink" class="text-input mono" readonly aria-label="邀请链接" />
+          <button type="button" class="ghost-btn" data-copy="shareLink">复制</button>
+        </div>
+      </div>
+
+      <div class="link-block" id="ownerLinkBlock" hidden>
+        <span class="field-label">主人链接 · 可撕掉任何便签</span>
+        <div class="link-row">
+          <input id="ownerLink" class="text-input mono" readonly aria-label="主人链接" />
+          <button type="button" class="ghost-btn" data-copy="ownerLink">复制</button>
+        </div>
+        <p class="mini-hint">⚠️ 这条不要发出去，也建议收藏起来，它是你管理这面墙的钥匙。</p>
+      </div>
+
+      <footer class="sheet-foot">
+        <p class="sheet-hint">只把链接给信任的人哦</p>
+        <button type="button" class="primary-btn" data-close="shareDialog">知道啦</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+node_modules
+data
+tmp
+tools
+tests
+*.log
+*.out
+*.err
+*.zip
+start-public.bat
+.git
+.gitignore
+README.md
+DEPLOY.md

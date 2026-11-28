@@ -1,0 +1,12 @@
+node_modules/
+data/
+data-dev/
+tmp/
+tools/
+buildtest/
+backups/
+.opencode/
+*.out
+*.err
+*.log
+*.zip
